@@ -1,0 +1,22 @@
+<!-- Barra de navegación -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Dragon Ball API</a>
+    <div class="navbar-nav">
+      <a class="nav-link" routerLink="/">Inicio</a>
+      <a class="nav-link" routerLink="/personajes">Personajes</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido principal -->
+<router-outlet></router-outlet>
+
+<!-- Footer -->
+<footer class="bg-dark text-light text-center py-3 mt-5">
+  <div class="container">
+    <a routerLink="/" class="text-light mx-3 text-decoration-none">Inicio</a>
+    <a routerLink="/personajes" class="text-light mx-3 text-decoration-none">Personajes</a>
+    <p class="mt-2 mb-0">© 2025 Dragon Ball App</p>
+  </div>
+</footer>

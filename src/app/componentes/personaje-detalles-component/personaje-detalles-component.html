@@ -1,0 +1,151 @@
+<div class="detalles-container">
+    <!-- Loading State -->
+    @if (loading) {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    }
+
+    <!-- Character Details -->
+    @if (!loading && character) {
+        <div class="card detalles-card">
+            <div class="card-body">
+                <div class="row g-4">
+                    <!-- Character Image (Left Side) -->
+                    <div class="col-12 col-md-4 d-flex align-items-stretch">
+                        <div class="imagen-wrapper">
+                            <img [src]="character.image" [alt]="character.name" class="personaje-imagen">
+                            <div class="imagen-overlay">
+                                <h2 class="nombre-grande">{{character.name}}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content (Right Side) -->
+                    <div class="col-12 col-md-8">
+                        <!-- Header -->
+                        <div class="detalles-header mb-4">
+                            <h1 class="detalles-titulo">{{character.name}}</h1>
+                            <p class="detalles-subtitulo">{{character.affiliation}} • {{character.race}}</p>
+                        </div>
+
+                        <!-- Basic Information Grid -->
+                        <div class="info-grid mb-4">
+                            <div class="info-box">
+                                <span class="info-label">Raza</span>
+                                <span class="info-dato">{{character.race || 'Desconocida'}}</span>
+                            </div>
+                            <div class="info-box">
+                                <span class="info-label">Género</span>
+                                <span class="info-dato">{{character.gender || 'Desconocido'}}</span>
+                            </div>
+                            <div class="info-box">
+                                <span class="info-label">Afiliación</span>
+                                <span class="info-dato">{{character.affiliation || 'Desconocida'}}</span>
+                            </div>
+                            <div class="info-box">
+                                <span class="info-label">Ki</span>
+                                <span class="info-dato">{{character.ki || 'N/A'}}</span>
+                            </div>
+                        </div>
+
+                        <!-- Ki Bars -->
+                        @if (character.ki || character.maxKi) {
+                            <div class="ki-section mb-4">
+                                @if (character.ki) {
+                                    <div class="ki-bar-container">
+                                        <div class="ki-bar-label">
+                                            <span>Ki Actual</span>
+                                            <span class="ki-value">{{character.ki}}</span>
+                                        </div>
+                                        <div class="progress ki-progress">
+                                            <div class="progress-bar ki-bar" role="progressbar" 
+                                                 [style.width.%]="getKiPercentage(character.ki, character.maxKi)"></div>
+                                        </div>
+                                    </div>
+                                }
+
+                                @if (character.maxKi) {
+                                    <div class="ki-bar-container">
+                                        <div class="ki-bar-label">
+                                            <span>Ki Máximo</span>
+                                            <span class="ki-value">{{character.maxKi}}</span>
+                                        </div>
+                                        <div class="progress ki-progress">
+                                            <div class="progress-bar ki-bar-max" role="progressbar" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        <!-- Description -->
+                        <div class="descripcion-section mb-4">
+                            <h5 class="seccion-titulo">Descripción</h5>
+                            <p class="descripcion-texto">{{character.description || 'Sin descripción disponible'}}</p>
+                        </div>
+                        
+                        <!-- Planeta de Origen - CON DATOS REALES -->
+                        <div class="planeta-section mb-4">
+                            <h5 class="seccion-titulo">Planeta de Origen</h5>
+                            <div class="planeta-card">
+                                <div class="planeta-info">
+                                    @if (character.originPlanet?.name) {
+                                        <div>
+                                            <h6 class="planeta-nombre">{{character.originPlanet.name}}</h6>
+                                            @if (character.originPlanet.id) {
+                                                <p class="planeta-id">ID: {{character.originPlanet.id}}</p>
+                                            }
+                                        </div>
+                                    } @else {
+                                        <p class="text-white-50 mb-0">Información no disponible</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transformaciones - CON DATOS REALES -->
+                        <div class="transformaciones-section">
+                            <h5 class="seccion-titulo">Transformaciones</h5>
+                            <div class="planeta-card">
+                                @if (character.transformations && character.transformations.length > 0) {
+                                    <div>
+                                        <div class="transformaciones-grid">
+                                            @for (transformation of character.transformations; track transformation.id) {
+                                                <div class="transformacion-item">
+                                                    <div class="transformacion-card">
+                                                        <img [src]="transformation.image" 
+                                                             [alt]="transformation.name" 
+                                                             class="transformacion-imagen"
+                                                             (error)="transformation.image = 'assets/placeholder.jpg'">
+                                                        <div class="transformacion-info">
+                                                            <p class="transformacion-nombre">{{transformation.name}}</p>
+                                                            <p class="transformacion-id">ID: {{transformation.id}}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                } @else {
+                                    <p class="text-white-50 mb-0">No tiene transformaciones</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- No Character Found -->
+    @if (!loading && !character) {
+        <div class="text-center py-5">
+            <h3>Personaje no encontrado</h3>
+            <p>El personaje que buscas no existe.</p>
+            <a routerLink="/personajes" class="btn btn-primary">Volver a Personajes</a>
+        </div>
+    }
+</div>
